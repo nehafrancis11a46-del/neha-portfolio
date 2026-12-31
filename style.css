@@ -967,3 +967,166 @@ a {
     grid-template-columns: 1fr;
     gap: 0;
 }
+
+
+/* ==========================================
+   ENHANCED SKILLS SECTION
+========================================== */
+
+.skills-intro {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 20px;
+    max-width: 320px;
+    line-height: 1.8;
+}
+
+.skills-grid {
+    gap: 25px;
+}
+
+.skill-group {
+    padding: 28px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.25);
+    transition: transform 0.3s ease,
+                border-color 0.3s ease,
+                background 0.3s ease;
+}
+
+.skill-group:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+    background: #fffaf3;
+}
+
+.skill-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--soft-background);
+    color: var(--accent);
+    font-size: 25px;
+    margin-bottom: 22px;
+}
+
+.skill-group span {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+}
+
+.skill-group h3 {
+    margin: 12px 0 18px;
+    font-size: 22px;
+}
+
+.skill-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.skill-items span {
+    display: inline-block;
+    border: 1px solid var(--line);
+    padding: 6px 11px;
+    font-size: 11px;
+    letter-spacing: 0;
+    color: var(--dark);
+    background: transparent;
+}
+
+@media (max-width: 420px) {
+    .skill-group {
+        padding: 22px;
+    }
+}
+
+
+/* ==================================
+   INTERACTIVE PORTFOLIO FEATURES
+================================== */
+
+/* Scroll reveal animation */
+
+.js-enabled .reveal {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: opacity 1s ease,
+                transform 1s ease;
+}
+
+.js-enabled .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Active navigation */
+
+.nav-links a.active {
+    color: var(--accent);
+}
+
+/* Back to top button */
+
+.back-to-top {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background: var(--dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .js-enabled .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* Active navigation underline */
+
+.nav-links a {
+    position: relative;
+    padding-bottom: 5px;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 1px;
+    background: var(--accent);
+    transition: width 0.3s ease;
+}
+
+.nav-links a.active::after {
+    width: 100%;
+}

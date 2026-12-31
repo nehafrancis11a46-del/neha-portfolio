@@ -4,18 +4,22 @@
 // JavaScript Interactions
 // ==================================
 
+// Enable JavaScript animations
+document.documentElement.classList.add('js-enabled');
+
+
 // 1. Reveal sections while scrolling
 
 const sections = document.querySelectorAll(
     '.hero, .content-section, .contact-section'
 );
 
-const observer = new IntersectionObserver(
+const revealObserver = new IntersectionObserver(
     (entries) => {
         entries.forEach((entry) => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('visible');
-                observer.unobserve(entry.target);
+                revealObserver.unobserve(entry.target);
             }
         });
     },
@@ -25,7 +29,8 @@ const observer = new IntersectionObserver(
 );
 
 sections.forEach((section) => {
-    observer.observe(section);
+    section.classList.add('reveal');
+    revealObserver.observe(section);
 });
 
 
@@ -58,3 +63,62 @@ document.querySelectorAll('.nav-links a, .logo').forEach((link) => {
     });
 
 });
+
+
+// 4. Active navigation indicator
+
+
+// 4. Active navigation indicator
+
+const navLinks = document.querySelectorAll('.nav-links a');
+
+function updateActiveNavigation() {
+    let currentSection = '';
+
+    sections.forEach((section) => {
+        const sectionTop = section.offsetTop;
+
+        if (window.scrollY >= sectionTop - 180) {
+            currentSection = section.id;
+        }
+    });
+
+    navLinks.forEach((link) => {
+        link.classList.remove('active');
+
+        if (link.getAttribute('href') === `#${currentSection}`) {
+            link.classList.add('active');
+        }
+    });
+}
+
+window.addEventListener('scroll', updateActiveNavigation);
+window.addEventListener('load', updateActiveNavigation);
+
+
+// 5. Back to top button
+
+const backToTop = document.getElementById('backToTop');
+
+if (backToTop) {
+
+    window.addEventListener('scroll', () => {
+
+        if (window.scrollY > 400) {
+            backToTop.classList.add('show');
+        } else {
+            backToTop.classList.remove('show');
+        }
+
+    });
+
+    backToTop.addEventListener('click', () => {
+
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+
+    });
+
+}
